@@ -1,0 +1,921 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Interactive Web Technology Infographic</title>
+    <style>
+        :root {
+            --primary: #2563eb;
+            --primary-dark: #1d4ed8;
+            --secondary: #14b8a6;
+            --dark: #1e293b;
+            --light: #f8fafc;
+            --accent: #f59e0b;
+            --danger: #ef4444;
+            --success: #10b981;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background-color: #f1f5f9;
+            color: var(--dark);
+            line-height: 1.6;
+        }
+        
+        header {
+            background: linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%);
+            color: white;
+            text-align: center;
+            padding: 2rem 1rem;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+        }
+        
+        h1 {
+            font-size: 2.5rem;
+            margin-bottom: 0.5rem;
+        }
+        
+        .subtitle {
+            font-size: 1.2rem;
+            font-weight: 300;
+            opacity: 0.9;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 2rem auto;
+            padding: 0 1.5rem;
+        }
+        
+        .intro {
+            background-color: white;
+            border-radius: 8px;
+            padding: 2rem;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
+            margin-bottom: 2rem;
+            text-align: center;
+        }
+        
+        .intro h2 {
+            color: var(--primary);
+            margin-bottom: 1rem;
+        }
+        
+        .intro p {
+            font-size: 1.1rem;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+        
+        .infographic {
+            background-color: white;
+            border-radius: 8px;
+            padding: 2rem;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
+            position: relative;
+            min-height: 600px;
+            overflow: hidden;
+        }
+        
+        .section-title {
+            text-align: center;
+            color: var(--primary);
+            margin-bottom: 2rem;
+            font-size: 1.8rem;
+        }
+        
+        .diagram {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 20px;
+            position: relative;
+        }
+        
+        .diagram::after {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 0;
+            right: 0;
+            height: 4px;
+            background: linear-gradient(90deg, var(--primary) 0%, var(--secondary) 100%);
+            transform: translateY(-50%);
+            z-index: 1;
+            animation: pulse 2s infinite;
+        }
+        
+        @keyframes pulse {
+            0% { opacity: 0.4; }
+            50% { opacity: 1; }
+            100% { opacity: 0.4; }
+        }
+        
+        .node {
+            background: white;
+            border: 2px solid var(--primary);
+            border-radius: 8px;
+            padding: 1.5rem;
+            width: 280px;
+            min-height: 200px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            position: relative;
+            z-index: 2;
+            transition: all 0.3s ease;
+            cursor: pointer;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+        }
+        
+        .node:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 15px rgba(0, 0, 0, 0.1);
+        }
+        
+        .node h3 {
+            color: var(--primary);
+            margin-bottom: 1rem;
+            font-size: 1.3rem;
+        }
+        
+        .node-icon {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+            color: var(--primary);
+            background: rgba(37, 99, 235, 0.1);
+            width: 70px;
+            height: 70px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 50%;
+        }
+        
+        .node-content {
+            height: 0;
+            overflow: hidden;
+            transition: height 0.5s ease;
+            width: 100%;
+        }
+        
+        .node-content.active {
+            height: auto;
+            margin-top: 1rem;
+        }
+        
+        .node-content p {
+            font-size: 0.95rem;
+            margin-bottom: 0.5rem;
+        }
+        
+        .node-content ul {
+            text-align: left;
+            padding-left: 1.5rem;
+            margin-top: 0.5rem;
+        }
+        
+        .node-content code {
+            background: #f1f5f9;
+            padding: 0.2rem 0.4rem;
+            border-radius: 4px;
+            font-family: monospace;
+            font-size: 0.9rem;
+        }
+        
+        .toggle-btn {
+            background: var(--primary);
+            color: white;
+            border: none;
+            border-radius: 4px;
+            padding: 0.5rem 1rem;
+            margin-top: 1rem;
+            cursor: pointer;
+            font-size: 0.9rem;
+            transition: background 0.3s ease;
+        }
+        
+        .toggle-btn:hover {
+            background: var(--primary-dark);
+        }
+        
+        .detail-view {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(0, 0, 0, 0.8);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 100;
+            opacity: 0;
+            visibility: hidden;
+            transition: all 0.3s ease;
+        }
+        
+        .detail-view.active {
+            opacity: 1;
+            visibility: visible;
+        }
+        
+        .detail-content {
+            background: white;
+            border-radius: 8px;
+            padding: 2rem;
+            max-width: 800px;
+            max-height: 80vh;
+            overflow-y: auto;
+            position: relative;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2);
+            transform: translateY(20px);
+            transition: transform 0.3s ease;
+        }
+        
+        .detail-view.active .detail-content {
+            transform: translateY(0);
+        }
+        
+        .close-btn {
+            position: absolute;
+            top: 1rem;
+            right: 1rem;
+            background: none;
+            border: none;
+            font-size: 1.5rem;
+            cursor: pointer;
+            color: var(--dark);
+        }
+        
+        .cta-section {
+            text-align: center;
+            margin-top: 3rem;
+        }
+        
+        .cta-btn {
+            background: var(--accent);
+            color: white;
+            border: none;
+            border-radius: 4px;
+            padding: 0.75rem 1.5rem;
+            font-size: 1.1rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-decoration: none;
+            display: inline-block;
+        }
+        
+        .cta-btn:hover {
+            background: #e29000;
+            transform: translateY(-2px);
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+        }
+        
+        @media (max-width: 900px) {
+            .diagram {
+                flex-direction: column;
+            }
+            
+            .diagram::after {
+                width: 4px;
+                height: 80%;
+                top: 10%;
+                left: 50%;
+                transform: translateX(-50%);
+            }
+            
+            .node {
+                width: 90%;
+                max-width: 400px;
+            }
+        }
+        
+        /* HTML showcase section styling */
+        .html-showcase {
+            margin-top: 3rem;
+            background-color: white;
+            border-radius: 8px;
+            padding: 2rem;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
+        }
+        
+        .code-container {
+            background: #1e293b;
+            border-radius: 8px;
+            padding: 1.5rem;
+            overflow-x: auto;
+            margin: 1.5rem 0;
+        }
+        
+        .code-container pre {
+            color: #e2e8f0;
+            font-family: 'Courier New', Courier, monospace;
+            line-height: 1.4;
+        }
+        
+        .html-tag {
+            color: #818cf8;
+        }
+        
+        .html-attribute {
+            color: #fbbf24;
+        }
+        
+        .html-value {
+            color: #34d399;
+        }
+        
+        .html-comment {
+            color: #64748b;
+        }
+        
+        .code-result {
+            border: 1px solid #e2e8f0;
+            border-radius: 8px;
+            padding: 1.5rem;
+            margin-top: 1.5rem;
+            background: #f8fafc;
+        }
+        
+        .interactive-elements {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 1rem;
+            margin: 2rem 0;
+            justify-content: center;
+        }
+        
+        .element-card {
+            background: white;
+            border: 1px solid #e2e8f0;
+            border-radius: 8px;
+            padding: 1.5rem;
+            width: 300px;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
+            transition: all 0.3s ease;
+        }
+        
+        .element-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 15px rgba(0, 0, 0, 0.1);
+        }
+        
+        .element-card h4 {
+            color: var(--primary);
+            margin-bottom: 1rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+        
+        footer {
+            background-color: var(--dark);
+            color: white;
+            text-align: center;
+            padding: 2rem 0;
+            margin-top: 3rem;
+        }
+        
+        footer p {
+            opacity: 0.8;
+            font-size: 0.9rem;
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <h1>The Web Technology Ecosystem</h1>
+        <p class="subtitle">An Interactive Guide to How Modern Web Applications Work</p>
+    </header>
+    
+    <div class="container">
+        <section class="intro">
+            <h2>Understanding the Full Web Stack</h2>
+            <p>Modern web technologies form an interconnected ecosystem that enables the creation of dynamic, responsive, and interactive web applications. This infographic explores the journey from user interaction to server response and everything in between.</p>
+        </section>
+        
+        <section class="infographic">
+            <h2 class="section-title">The Client-Server Model</h2>
+            
+            <div class="diagram">
+                <div class="node" id="client-node">
+                    <div class="node-icon">👤</div>
+                    <h3>Client Side</h3>
+                    <p>What users see and interact with</p>
+                    <button class="toggle-btn" onclick="toggleContent('client-content')">Learn More</button>
+                    <div class="node-content" id="client-content">
+                        <p>The client side consists of everything that runs in the user's browser:</p>
+                        <ul>
+                            <li><strong>HTML</strong>: Structure and content</li>
+                            <li><strong>CSS</strong>: Styling and visual design</li>
+                            <li><strong>JavaScript</strong>: Interactivity and dynamic behavior</li>
+                        </ul>
+                        <p>Technologies used on the client side are often called "front-end" technologies.</p>
+                        <button class="toggle-btn" onclick="showDetail('client')">Detailed View</button>
+                    </div>
+                </div>
+                
+                <div class="node" id="network-node">
+                    <div class="node-icon">🌐</div>
+                    <h3>Network</h3>
+                    <p>How data travels between client and server</p>
+                    <button class="toggle-btn" onclick="toggleContent('network-content')">Learn More</button>
+                    <div class="node-content" id="network-content">
+                        <p>The network layer handles communication protocols:</p>
+                        <ul>
+                            <li><strong>HTTP/HTTPS</strong>: Request and response protocol</li>
+                            <li><strong>APIs</strong>: Interfaces for applications to communicate</li>
+                            <li><strong>WebSockets</strong>: For real-time bidirectional communication</li>
+                        </ul>
+                        <p>All web communication happens through standardized protocols.</p>
+                        <button class="toggle-btn" onclick="showDetail('network')">Detailed View</button>
+                    </div>
+                </div>
+                
+                <div class="node" id="server-node">
+                    <div class="node-icon">🖥️</div>
+                    <h3>Server Side</h3>
+                    <p>Where data is processed and stored</p>
+                    <button class="toggle-btn" onclick="toggleContent('server-content')">Learn More</button>
+                    <div class="node-content" id="server-content">
+                        <p>The server side processes requests and manages data:</p>
+                        <ul>
+                            <li><strong>Back-end Languages</strong>: Node.js, Python, PHP, etc.</li>
+                            <li><strong>Databases</strong>: SQL, NoSQL for data storage</li>
+                            <li><strong>Server Software</strong>: Apache, Nginx, etc.</li>
+                        </ul>
+                        <p>Server-side code is responsible for business logic and data management.</p>
+                        <button class="toggle-btn" onclick="showDetail('server')">Detailed View</button>
+                    </div>
+                </div>
+            </div>
+        </section>
+        
+        <div class="detail-view" id="client-detail">
+            <div class="detail-content">
+                <button class="close-btn" onclick="hideDetail('client')">×</button>
+                <h2>Client Side Technologies</h2>
+                <h3>HTML (HyperText Markup Language)</h3>
+                <p>HTML provides the structure and content of web pages using elements marked up with tags.</p>
+                <div class="code-container">
+                    <pre><span class="html-comment">&lt;!-- Basic HTML structure --&gt;</span>
+<span class="html-tag">&lt;!DOCTYPE html&gt;</span>
+<span class="html-tag">&lt;html <span class="html-attribute">lang</span>=<span class="html-value">"en"</span>&gt;</span>
+<span class="html-tag">&lt;head&gt;</span>
+    <span class="html-tag">&lt;meta <span class="html-attribute">charset</span>=<span class="html-value">"UTF-8"</span>&gt;</span>
+    <span class="html-tag">&lt;title&gt;</span>My Web Page<span class="html-tag">&lt;/title&gt;</span>
+<span class="html-tag">&lt;/head&gt;</span>
+<span class="html-tag">&lt;body&gt;</span>
+    <span class="html-tag">&lt;header&gt;</span>
+        <span class="html-tag">&lt;h1&gt;</span>Welcome to My Website<span class="html-tag">&lt;/h1&gt;</span>
+    <span class="html-tag">&lt;/header&gt;</span>
+    <span class="html-tag">&lt;main&gt;</span>
+        <span class="html-tag">&lt;article&gt;</span>
+            <span class="html-tag">&lt;h2&gt;</span>Article Title<span class="html-tag">&lt;/h2&gt;</span>
+            <span class="html-tag">&lt;p&gt;</span>This is a paragraph with some text.<span class="html-tag">&lt;/p&gt;</span>
+        <span class="html-tag">&lt;/article&gt;</span>
+    <span class="html-tag">&lt;/main&gt;</span>
+    <span class="html-tag">&lt;footer&gt;</span>
+        <span class="html-tag">&lt;p&gt;</span>&copy; 2025 My Website<span class="html-tag">&lt;/p&gt;</span>
+    <span class="html-tag">&lt;/footer&gt;</span>
+<span class="html-tag">&lt;/body&gt;</span>
+<span class="html-tag">&lt;/html&gt;</span></pre>
+                </div>
+                
+                <h3>CSS (Cascading Style Sheets)</h3>
+                <p>CSS controls the presentation and styling of HTML elements.</p>
+                <div class="code-container">
+                    <pre><span class="html-comment">/* Basic CSS styling */</span>
+body {
+    font-family: Arial, sans-serif;
+    line-height: 1.6;
+    color: #333;
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 20px;
+}
+
+header {
+    background-color: #0066cc;
+    color: white;
+    padding: 1rem;
+    border-radius: 5px;
+}
+
+h1 {
+    margin: 0;
+    font-size: 2rem;
+}
+
+article {
+    background-color: #f5f5f5;
+    padding: 1rem;
+    border-radius: 5px;
+    margin: 1rem 0;
+}</pre>
+                </div>
+                
+                <h3>JavaScript</h3>
+                <p>JavaScript adds interactivity and dynamic behavior to web pages.</p>
+                <div class="code-container">
+                    <pre><span class="html-comment">// Basic JavaScript functionality</span>
+document.addEventListener('DOMContentLoaded', () => {
+    const header = document.querySelector('header');
+    const h1 = document.querySelector('h1');
+    
+    // Change header background color on click
+    header.addEventListener('click', () => {
+        const colors = ['#0066cc', '#cc0066', '#66cc00', '#cc6600'];
+        const randomColor = colors[Math.floor(Math.random() * colors.length)];
+        header.style.backgroundColor = randomColor;
+    });
+    
+    // Create and add a new paragraph on button click
+    const addButton = document.createElement('button');
+    addButton.textContent = 'Add Paragraph';
+    addButton.addEventListener('click', () => {
+        const newParagraph = document.createElement('p');
+        newParagraph.textContent = 'This paragraph was added dynamically!';
+        document.querySelector('article').appendChild(newParagraph);
+    });
+    
+    document.body.appendChild(addButton);
+});</pre>
+                </div>
+            </div>
+        </div>
+        
+        <div class="detail-view" id="network-detail">
+            <div class="detail-content">
+                <button class="close-btn" onclick="hideDetail('network')">×</button>
+                <h2>Network Communication</h2>
+                <h3>HTTP/HTTPS Protocol</h3>
+                <p>HTTP (HyperText Transfer Protocol) is the foundation of data communication on the web. HTTPS adds encryption for secure data transfer.</p>
+                <p><strong>HTTP Request/Response Cycle:</strong></p>
+                <ol>
+                    <li>Client sends a request to a specific URL</li>
+                    <li>Server processes the request</li>
+                    <li>Server sends back a response with status code</li>
+                    <li>Client receives and processes the response</li>
+                </ol>
+                
+                <h3>HTTP Methods</h3>
+                <ul>
+                    <li><strong>GET</strong>: Retrieve data from server</li>
+                    <li><strong>POST</strong>: Send data to server</li>
+                    <li><strong>PUT</strong>: Update existing resource</li>
+                    <li><strong>DELETE</strong>: Remove a resource</li>
+                </ul>
+                
+                <h3>APIs (Application Programming Interfaces)</h3>
+                <p>APIs define how applications communicate with each other.</p>
+                <div class="code-container">
+                    <pre><span class="html-comment">// Fetching data from an API using JavaScript</span>
+fetch('https://api.example.com/data')
+    .then(response => {
+        if (!response.ok) {
+            throw new Error('Network response was not ok');
+        }
+        return response.json();
+    })
+    .then(data => {
+        console.log('Data received:', data);
+        // Do something with the data
+    })
+    .catch(error => {
+        console.error('Error fetching data:', error);
+    });</pre>
+                </div>
+                
+                <h3>WebSockets</h3>
+                <p>WebSockets enable real-time, bidirectional communication between client and server.</p>
+                <div class="code-container">
+                    <pre><span class="html-comment">// Basic WebSocket example</span>
+const socket = new WebSocket('wss://websocket.example.com');
+
+socket.onopen = function(event) {
+    console.log('Connection established');
+    socket.send('Hello Server!');
+};
+
+socket.onmessage = function(event) {
+    console.log('Message from server:', event.data);
+};
+
+socket.onclose = function(event) {
+    console.log('Connection closed');
+};</pre>
+                </div>
+            </div>
+        </div>
+        
+        <div class="detail-view" id="server-detail">
+            <div class="detail-content">
+                <button class="close-btn" onclick="hideDetail('server')">×</button>
+                <h2>Server Side Technologies</h2>
+                <h3>Back-end Programming Languages</h3>
+                <p>Server-side code can be written in various languages:</p>
+                <ul>
+                    <li><strong>Node.js</strong>: JavaScript runtime for server-side code</li>
+                    <li><strong>Python</strong>: Versatile language with frameworks like Django and Flask</li>
+                    <li><strong>PHP</strong>: Widely used for web development</li>
+                    <li><strong>Ruby</strong>: Known for the Rails framework</li>
+                    <li><strong>Java</strong>: Enterprise-level applications</li>
+                    <li><strong>C#</strong>: Used with ASP.NET framework</li>
+                </ul>
+                
+                <h3>Node.js Example</h3>
+                <div class="code-container">
+                    <pre><span class="html-comment">// Basic Node.js server</span>
+const http = require('http');
+
+const server = http.createServer((req, res) => {
+    res.statusCode = 200;
+    res.setHeader('Content-Type', 'text/html');
+    res.end('&lt;h1&gt;Hello from the server!&lt;/h1&gt;');
+});
+
+server.listen(3000, 'localhost', () => {
+    console.log('Server running at http://localhost:3000/');
+});</pre>
+                </div>
+                
+                <h3>Databases</h3>
+                <p>Databases store and organize application data:</p>
+                <ul>
+                    <li><strong>SQL Databases</strong>: MySQL, PostgreSQL, SQL Server</li>
+                    <li><strong>NoSQL Databases</strong>: MongoDB, Firebase, Redis</li>
+                </ul>
+                
+                <div class="code-container">
+                    <pre><span class="html-comment">// Database operations with Node.js and MongoDB</span>
+const MongoClient = require('mongodb').MongoClient;
+const url = 'mongodb://localhost:27017';
+const dbName = 'myWebApp';
+
+MongoClient.connect(url, (err, client) => {
+    if (err) throw err;
+    
+    const db = client.db(dbName);
+    
+    // Insert a document
+    db.collection('users').insertOne({
+        name: 'John Doe',
+        email: 'john@example.com',
+        created: new Date()
+    }, (err, result) => {
+        if (err) throw err;
+        console.log('User inserted:', result.insertedId);
+        client.close();
+    });
+});</pre>
+                </div>
+                
+                <h3>Server Architecture</h3>
+                <p>Modern web applications often use multiple server components:</p>
+                <ul>
+                    <li><strong>Web Server</strong>: Handles HTTP requests (Nginx, Apache)</li>
+                    <li><strong>Application Server</strong>: Runs application code</li>
+                    <li><strong>Database Server</strong>: Manages data storage and retrieval</li>
+                    <li><strong>Caching Server</strong>: Improves performance (Redis, Memcached)</li>
+                    <li><strong>Load Balancer</strong>: Distributes traffic across servers</li>
+                </ul>
+            </div>
+        </div>
+        
+        <section class="html-showcase">
+            <h2 class="section-title">HTML Fundamentals</h2>
+            <p>HTML (HyperText Markup Language) is the backbone of any web page. It provides the structure and content that browsers render. Let's explore some key HTML concepts:</p>
+            
+            <h3>Semantic HTML</h3>
+            <p>Semantic HTML uses tags that clearly describe their meaning to browsers and developers:</p>
+            <div class="code-container">
+                <pre><span class="html-comment">&lt;!-- Non-semantic example --&gt;</span>
+<span class="html-tag">&lt;div <span class="html-attribute">class</span>=<span class="html-value">"header"</span>&gt;</span>
+    <span class="html-tag">&lt;div <span class="html-attribute">class</span>=<span class="html-value">"title"</span>&gt;</span>Page Title<span class="html-tag">&lt;/div&gt;</span>
+<span class="html-tag">&lt;/div&gt;</span>
+
+<span class="html-comment">&lt;!-- Semantic example --&gt;</span>
+<span class="html-tag">&lt;header&gt;</span>
+    <span class="html-tag">&lt;h1&gt;</span>Page Title<span class="html-tag">&lt;/h1&gt;</span>
+<span class="html-tag">&lt;/header&gt;</span></pre>
+            </div>
+            
+            <p>Benefits of semantic HTML:</p>
+            <ul>
+                <li>Better accessibility for screen readers</li>
+                <li>Improved SEO (Search Engine Optimization)</li>
+                <li>Easier code maintenance</li>
+                <li>More consistent browser rendering</li>
+            </ul>
+            
+            <h3>Interactive HTML Elements</h3>
+            <div class="interactive-elements">
+                <div class="element-card">
+                    <h4><span class="html-tag">&lt;button&gt;</span> Element</h4>
+                    <p>Creates a clickable button:</p>
+                    <button onclick="alert('Button clicked!')" style="padding: 10px; background: var(--primary); color: white; border: none; border-radius: 4px; cursor: pointer;">Click Me!</button>
+                </div>
+                
+                <div class="element-card">
+                    <h4><span class="html-tag">&lt;input&gt;</span> Element</h4>
+                    <p>Creates form input fields:</p>
+                    <input type="text" placeholder="Enter text here" style="padding: 8px; border: 1px solid #ccc; border-radius: 4px; width: 100%; margin-bottom: 10px;">
+                    <input type="checkbox" id="example-checkbox"> <label for="example-checkbox">Check me</label>
+                </div>
+                
+                <div class="element-card">
+                    <h4><span class="html-tag">&lt;details&gt;</span> Element</h4>
+                    <p>Creates expandable content:</p>
+                    <details>
+                        <summary>Click to expand</summary>
+                        <p>This content is hidden until the user clicks on the summary element.</p>
+                    </details>
+                </div>
+            </div>
+        </section>
+        
+        <section class="cta-section">
+            <h2 class="section-title">Ready to Start Building?</h2>
+            <p>Now that you understand the basics of web technologies, it's time to create your first web page!</p>
+            <a href="#" class="cta-btn" onclick="alert('This would link to a project starter page in a real application')">Start Your First Project</a>
+        </section>
+    </div>
+    
+    <footer>
+        <p>Interactive Web Technology Infographic &copy; 2025 - Created for Engineering Students</p>
+    </footer>
+    
+    <script>
+    // Function to toggle content visibility
+    function toggleContent(id) {
+        const content = document.getElementById(id);
+        content.classList.toggle('active');
+        
+        // Update button text
+        const button = content.previousElementSibling;
+        button.textContent = content.classList.contains('active') ? 'Show Less' : 'Learn More';
+    }
+    
+    // Function to show detailed view
+    function showDetail(type) {
+        const detailView = document.getElementById(`${type}-detail`);
+        detailView.classList.add('active');
+        
+        // Prevent scrolling on the body when modal is open
+        document.body.style.overflow = 'hidden';
+    }
+    
+    // Function to hide detailed view
+    function hideDetail(type) {
+        const detailView = document.getElementById(`${type}-detail`);
+        detailView.classList.remove('active');
+        
+        // Re-enable scrolling on the body
+        document.body.style.overflow = 'auto';
+    }
+    
+    // Initialize all interactive elements when DOM is loaded
+    document.addEventListener('DOMContentLoaded', () => {
+        // Add hover effects for diagram nodes
+        const nodes = document.querySelectorAll('.node');
+        nodes.forEach(node => {
+            node.addEventListener('mouseenter', () => {
+                node.style.borderColor = getComputedStyle(document.documentElement).getPropertyValue('--accent');
+            });
+            
+            node.addEventListener('mouseleave', () => {
+                node.style.borderColor = getComputedStyle(document.documentElement).getPropertyValue('--primary');
+            });
+        });
+        
+        // Add interactive code highlighting for code containers
+        const codeContainers = document.querySelectorAll('.code-container');
+        codeContainers.forEach(container => {
+            container.addEventListener('click', () => {
+                // Create a temporary textarea to copy the code
+                const tempTextArea = document.createElement('textarea');
+                tempTextArea.value = container.querySelector('pre').innerText;
+                document.body.appendChild(tempTextArea);
+                tempTextArea.select();
+                
+                // Copy the text and provide user feedback
+                try {
+                    document.execCommand('copy');
+                    
+                    // Create and show tooltip
+                    const tooltip = document.createElement('div');
+                    tooltip.textContent = 'Code copied!';
+                    tooltip.style.position = 'absolute';
+                    tooltip.style.backgroundColor = 'var(--success)';
+                    tooltip.style.color = 'white';
+                    tooltip.style.padding = '5px 10px';
+                    tooltip.style.borderRadius = '4px';
+                    tooltip.style.fontSize = '0.8rem';
+                    tooltip.style.top = (event.clientY - 40) + 'px';
+                    tooltip.style.left = event.clientX + 'px';
+                    tooltip.style.zIndex = '1000';
+                    document.body.appendChild(tooltip);
+                    
+                    // Remove tooltip after 2 seconds
+                    setTimeout(() => {
+                        document.body.removeChild(tooltip);
+                    }, 2000);
+                } catch (err) {
+                    console.error('Failed to copy code: ', err);
+                }
+                
+                document.body.removeChild(tempTextArea);
+            });
+        });
+        
+        // Add animation to the diagram line
+        const diagram = document.querySelector('.diagram');
+        if (diagram) {
+            // Create additional animated dots along the connection line
+            for (let i = 0; i < 3; i++) {
+                const dot = document.createElement('div');
+                dot.style.position = 'absolute';
+                dot.style.width = '10px';
+                dot.style.height = '10px';
+                dot.style.borderRadius = '50%';
+                dot.style.backgroundColor = 'var(--primary)';
+                dot.style.zIndex = '2';
+                
+                // Position differently for mobile vs desktop
+                const isMobile = window.innerWidth <= 900;
+                
+                if (isMobile) {
+                    dot.style.left = 'calc(50% - 5px)';
+                    dot.style.top = `calc(${20 + (i * 25)}% - 5px)`;
+                    dot.style.animation = `moveVertical 3s infinite ${i * 0.5}s`;
+                } else {
+                    dot.style.top = 'calc(50% - 5px)';
+                    dot.style.left = `calc(${20 + (i * 25)}% - 5px)`;
+                    dot.style.animation = `moveHorizontal 3s infinite ${i * 0.5}s`;
+                }
+                
+                diagram.appendChild(dot);
+            }
+        }
+        
+        // Create animation keyframes for the dots
+        const style = document.createElement('style');
+        style.textContent = `
+            @keyframes moveHorizontal {
+                0% { transform: translateX(0); opacity: 0; }
+                50% { opacity: 1; }
+                100% { transform: translateX(200px); opacity: 0; }
+            }
+            
+            @keyframes moveVertical {
+                0% { transform: translateY(0); opacity: 0; }
+                50% { opacity: 1; }
+                100% { transform: translateY(200px); opacity: 0; }
+            }
+        `;
+        document.head.appendChild(style);
+        
+        // Initialize interactive buttons in the showcase section
+        document.querySelectorAll('.element-card button').forEach(button => {
+            button.addEventListener('mouseover', () => {
+                button.style.transform = 'scale(1.05)';
+            });
+            
+            button.addEventListener('mouseout', () => {
+                button.style.transform = 'scale(1)';
+            });
+        });
+        
+        // Add responsive behavior
+        window.addEventListener('resize', () => {
+            const isMobile = window.innerWidth <= 900;
+            const dots = document.querySelectorAll('.diagram > div:not(.node)');
+            
+            dots.forEach((dot, index) => {
+                if (isMobile) {
+                    dot.style.left = 'calc(50% - 5px)';
+                    dot.style.top = `calc(${20 + (index * 25)}% - 5px)`;
+                    dot.style.animation = `moveVertical 3s infinite ${index * 0.5}s`;
+                } else {
+                    dot.style.top = 'calc(50% - 5px)';
+                    dot.style.left = `calc(${20 + (index * 25)}% - 5px)`;
+                    dot.style.animation = `moveHorizontal 3s infinite ${index * 0.5}s`;
+                }
+            });
+        });
+    });
+    </script>
+    </body>
+    </html>

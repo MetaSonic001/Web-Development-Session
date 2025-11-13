@@ -1,0 +1,93 @@
+/* landing/style.css — simple, clear and well-formatted vanilla CSS
+   Teaches: selectors, box-model, spacing, flex, responsive breakpoint */
+
+:root {
+  --bg: #fffdf8;
+  --accent: #d97706; /* amber-600 */
+  --muted: #6b7280;
+  --card: #ffffff;
+  --radius: 10px;
+}
+
+/* Reset-ish */
+* { box-sizing: border-box; }
+html, body { margin: 0; padding: 0; height: 100%; }
+body {
+  font-family: "Segoe UI", Roboto, Arial, sans-serif;
+  color: #111827;
+  background: var(--bg);
+  line-height: 1.5;
+}
+
+.container {
+  width: 90%;
+  max-width: 980px;
+  margin: 0 auto;
+}
+
+.site-header {
+  background: linear-gradient(90deg, rgba(217,119,6,0.95), rgba(245,158,11,0.9));
+  color: white;
+  padding: 1rem 0;
+}
+.site-header .brand {
+  margin: 0;
+  font-size: 1.25rem;
+}
+.site-header .nav {
+  margin-top: 0.5rem;
+}
+.site-header .nav a {
+  color: white;
+  text-decoration: none;
+  margin-right: 1rem;
+  font-weight: 600;
+}
+
+.hero {
+  padding: 2.5rem 0;
+}
+.hero h2 {
+  margin: 0 0 0.5rem 0;
+  font-size: 1.75rem;
+}
+.lead {
+  color: var(--muted);
+  margin: 0 0 1rem 0;
+}
+.cta {
+  display: inline-block;
+  background: var(--accent);
+  color: white;
+  padding: 0.5rem 1rem;
+  border-radius: 6px;
+  text-decoration: none;
+}
+
+.cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 1rem;
+  margin: 1.25rem 0 2rem 0;
+}
+.card {
+  background: var(--card);
+  padding: 1rem;
+  border-radius: var(--radius);
+  border: 1px solid #f3f4f6;
+  box-shadow: 0 4px 12px rgba(15, 23, 42, 0.04);
+}
+
+.site-footer {
+  padding: 1rem 0;
+  border-top: 1px solid #f3f4f6;
+  margin-top: 2rem;
+  color: var(--muted);
+}
+
+/* Responsive tweak: smaller headline on small screens */
+@media (max-width: 520px) {
+  .hero h2 { font-size: 1.25rem; }
+  .site-header { text-align: center; }
+  .site-header .nav { margin-top: 0.5rem; }
+}
